@@ -70,6 +70,34 @@ button{font-family:inherit}
 .nd{align-self:center;display:inline-flex;gap:5px;padding:6px 0}
 .nd i{width:6px;height:6px;border-radius:50%;background:#b9b3ee;animation:bl 1s infinite}
 .nd i:nth-child(2){animation-delay:.15s}.nd i:nth-child(3){animation-delay:.3s}
+.scard{position:relative;align-self:center;width:min(100%,380px);height:190px;flex:none;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.18);box-shadow:0 6px 24px rgba(0,0,0,.45);animation:pop .4s;background-color:#14183c;background-image:radial-gradient(1px 1px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 38% 10%,#fff,transparent),radial-gradient(1.4px 1.4px at 62% 22%,#fff,transparent),radial-gradient(1px 1px at 84% 12%,#fff,transparent),radial-gradient(1px 1px at 72% 36%,#fff,transparent),radial-gradient(1px 1px at 22% 40%,#fff,transparent)}
+.scard[data-scene=tower]{background-color:#161a40}
+.scard[data-scene=forest]{background-color:#0b2a2a}.scard[data-scene=river]{background-color:#12305e}
+.scard[data-scene=mirrors]{background-color:#2b1650}.scard[data-scene=mountain]{background-color:#27385c}
+.scard[data-scene=bridge]{background-color:#4a1c2a}.scard[data-scene=final]{background-color:#1e0c22}
+.scard[data-scene=together]{background-color:#2a1a52}.scard[data-scene=window]{background-color:#1a1236}
+.scard .sbg{position:absolute;inset:0}.scard .sbg svg{position:absolute;left:0;bottom:0;width:100%;height:100%;overflow:hidden}
+.scard .sj,.scard .sl,.scard .sj2,.scard .sz2,.scard .sf{position:absolute}
+.scard svg{display:block}
+.scard .sj{left:24%;bottom:5%;height:80%}.scard .sj svg,.scard .sj2 svg,.scard .sz2 svg,.scard .sf svg{height:100%;width:auto}
+.scard[data-scene=tower] .sj,.scard[data-scene=final] .sj{left:8%}
+.scard[data-scene=final] .sj{left:24%}
+.scard .sj.sil svg{filter:brightness(0) drop-shadow(0 0 6px #8f7cff)}
+.scard .sl{left:54%;top:20%;height:15%}.scard .sl svg{height:100%;width:auto;filter:drop-shadow(0 0 8px #ffe36a)}
+.scard .stw{position:absolute;right:7%;bottom:0;width:27%;height:90%;background:linear-gradient(#1a1030,#0a0716);border-radius:8px 8px 0 0}
+.scard .stw::before{content:'';position:absolute;left:-10%;right:-10%;top:-28px;height:30px;background:#0a0716;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.scard .swin{position:absolute;left:50%;top:9%;transform:translateX(-50%);width:68%;aspect-ratio:3/4;border-radius:50% 50% 5px 5px/36% 36% 5px 5px;background:radial-gradient(circle at 50% 80%,#ffcf8a88,#2a1538 75%);border:2px solid #7a5a9a;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;box-shadow:0 0 16px rgba(255,200,130,.4)}
+.scard .swin>svg{height:122%;margin-bottom:-12%;width:auto}
+.scard .swl{height:40%;width:auto;margin-bottom:30%;filter:drop-shadow(0 0 10px #ffe36a)}
+.scard .swl svg{height:100%;width:auto}
+.scard .stfar{position:absolute;right:6%;bottom:9%;width:7%;height:26%;background:#0a0716;border-radius:3px 3px 0 0;opacity:.75}
+.scard .scr{position:absolute;right:10px;top:10px;width:50px;height:50px;border-radius:50%;padding:3px;background:radial-gradient(circle,#fff8d0,#ffc85a 60%,#8f5cf0);box-shadow:0 0 16px #ffd86a}
+.scard .scr .av{border:0}
+.scard .sj2{left:22%;bottom:6%;height:78%}.scard .sz2{left:50%;bottom:6%;height:78%}
+.scard .sf{right:30%;bottom:10%;height:46%;opacity:.92}
+.scard .smist{position:absolute;left:-10%;right:-10%;bottom:0;height:60%;background:radial-gradient(ellipse at 50% 100%,rgba(170,170,200,.65),transparent 75%);filter:blur(8px)}
+.scard .shearts{position:absolute;left:0;right:0;top:12%;text-align:center;font-size:20px;color:#ffe08a;letter-spacing:.5em;text-shadow:0 0 10px #ffd86a}
+.scard .scap{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 6px;text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:17px;color:#fff3d6;background:linear-gradient(transparent,rgba(5,5,20,.9))}
 .recap{display:flex;flex-direction:column;gap:3px;text-align:center;background:rgba(255,224,138,.08);border:1px solid rgba(255,224,138,.35);border-radius:16px;padding:12px;animation:pop .4s}
 .recap b{font-family:'Cormorant Garamond',serif;font-size:22px;color:#ffe08a}
 .recap span{font-size:14px;color:#d8d2ff}
@@ -173,7 +201,7 @@ button{font-family:inherit}
     <div class="duo" id="duo"></div>
     <h1>Hasta<br>encontrarte</h1>
     <p style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px;color:#ffc9e0">Para ti, Zuly. Con todo mi amor.</p>
-    <p style="font-size:14px">Tú eres la princesa. Responde los mensajes: lo que elijas cambia el camino y el final. Los mensajes llegan despacio para que alcances a leerlos; si quieres acelerar, toca el chat o cambia la velocidad en el menú.</p>
+    <p style="font-size:14px">Tú eres la princesa. Lee con calma y responde los mensajes: lo que elijas cambia el camino y el final. Los mensajes llegan despacio para que alcances a leerlos; si quieres acelerar, toca el chat o cambia la velocidad en el menú.</p>
     <button class="btn" id="btnStart">Comenzar</button>
     <button class="btn alt" id="btnCont" style="display:none">Continuar</button>
   </div>
@@ -194,6 +222,7 @@ button{font-family:inherit}
   <div class="overlay" id="endscr">
     <h2 id="endTitle"></h2>
     <p id="endText"></p>
+    <p id="endSum"></p>
     <p id="endMems" style="color:#ffe08a"></p>
     <button class="btn" id="btnRetry">Probar otras decisiones en el capítulo 7</button>
     <button class="btn alt" id="btnLook">Ver mi historia</button>
@@ -243,7 +272,7 @@ const DECO={
 };
 
 /* ---------- Estado ---------- */
-const fresh=()=>({node:'c1_a',lazo:0,val:0,mems:[],flags:{},log:[],logLen:0,applied:'',scene:'tower',ck:{}});
+const fresh=()=>({node:'c0_a',lazo:0,val:0,mems:[],flags:{},log:[],logLen:0,applied:'',scene:'tower',ck:{}});
 let st=fresh();
 function save(){try{st.log=st.log.slice(-150);localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
 function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&story[s.node]&&Array.isArray(s.mems)&&s.ck)return s}catch(e){}return null}
@@ -251,7 +280,7 @@ let memEndings=[];
 function getEndings(){try{const a=JSON.parse(localStorage.getItem(EKEY));if(Array.isArray(a))return a}catch(e){}return memEndings}
 function recordEnding(k){const a=getEndings().slice();if(!a.includes(k))a.push(k);memEndings=a;try{localStorage.setItem(EKEY,JSON.stringify(a))}catch(e){}}
 const SPEEDS={slow:1,normal:.6,fast:.3},SNAMES={slow:'Lenta',normal:'Normal',fast:'Rápida'};
-let prefs={speed:'slow',view:'scene'};
+let prefs={speed:'slow',view:'chat'};
 try{Object.assign(prefs,JSON.parse(localStorage.getItem('he_prefs')||'{}'))}catch(e){}
 const mult=()=>SPEEDS[prefs.speed]||1;
 function savePrefs(){try{localStorage.setItem('he_prefs',JSON.stringify(prefs))}catch(e){}}
@@ -267,7 +296,7 @@ function pop(f){if(muted||!ac)return;try{const o=ac.createOscillator(),g=ac.crea
 
 /* ---------- Interfaz ---------- */
 function toast(m){
-  const box=$('#toast');box.style.top=($('#stage').getBoundingClientRect().bottom+8)+'px';
+  const box=$('#toast');const sb=$('#stage').getBoundingClientRect();box.style.top=((sb.height?sb.bottom:$('#bar').getBoundingClientRect().bottom)+8)+'px';
   const d=document.createElement('div');d.className='t';d.textContent=m;box.appendChild(d);
   while(box.children.length>2)box.firstChild.remove();
   setTimeout(()=>d.remove(),3200);
@@ -299,12 +328,27 @@ function applyFx(o){
   if(o.mem&&!st.mems.includes(o.mem)){st.mems.push(o.mem);toast('✧ Recuerdo recuperado: '+o.mem);hud()}
 }
 function scroll(){const c=$('#chat');c.scrollTop=c.scrollHeight}
+function sceneCard(sc,cap){
+  const fog=sc.endsWith('_fog'),base=sc.replace('_fog','');
+  const d=document.createElement('div');d.className='scard';d.dataset.scene=base;
+  const far=!['tower','final','together','window'].includes(base);
+  let h='<div class="sbg">'+(DECO[base]||'')+'</div>';
+  if(['tower','final','window'].includes(base))h+='<div class="stw"><div class="swin">'+(base==='window'?'<div class="swl">'+SVG.lumi+'</div>':SVG.princess)+'</div></div>';
+  if(far)h+='<div class="stfar"></div><div class="scr"><div class="av">'+avFor('Zuleyka')+'</div></div>';
+  if(base==='together')h+='<div class="shearts">✦ ✧ ✦</div><div class="sj2">'+SVG.knight+'</div><div class="sz2">'+SVG.princess+'</div>';
+  else if(base==='window')h+='<div class="sj">'+SVG.knight+'</div>';
+  else h+='<div class="sj'+(base==='tower'&&!st.flags.nameKnown?' sil':'')+'">'+SVG.knight+'</div><div class="sl">'+SVG.lumi+'</div>';
+  if(fog)h+='<div class="smist"></div><div class="sf">'+SVG.fog+'</div>';
+  h+='<div class="scap">'+cap+'</div>';
+  d.innerHTML=h;return d;
+}
 const BCLS={C:'bc',L:'bl',O:'bo',T:'bo',K:'bk'};
 function renderRow(it){
   const c=$('#chat'),d=document.createElement('div');
   if(it.f==='N'){d.className='nar';d.textContent=it.t}
   else if(it.f==='S'){d.className='sys';d.textContent=it.t}
   else if(it.f==='H'){d.className='hd';d.textContent=it.t}
+  else if(it.f==='P'){c.appendChild(sceneCard(it.v,it.t));scroll();return}
   else if(it.f==='ME'){d.className='row me';const b=document.createElement('div');b.className='b bm';b.textContent=it.t;const a=document.createElement('div');a.className='av';a.innerHTML=avFor('Zuleyka');d.append(b,a)}
   else{
     d.className='row';const a=document.createElement('div');a.className='av';a.innerHTML=avFor(it.n);
@@ -338,6 +382,7 @@ function narDots(on){
 }
 async function deliver(m,my){
   const [f,t,,v]=m,k=mult();
+  if(f==='P'){await sleep(600*k);if(my!==run)return;addItem({f,t,v});await sleep(1500*k);return}
   if(f==='H'){await sleep(900*k+300);if(my!==run)return;addItem({f,t});await sleep(1100*k);return}
   if(f==='S'){await sleep(500*k);if(my!==run)return;addItem({f,t});await sleep((500+Math.min(t.length*20,900))*k);return}
   if(f==='N'){
@@ -451,6 +496,7 @@ function startMini(m){
 function showEnd(){
   $('#endTitle').textContent=node.end.title;
   $('#endText').innerHTML=node.end.text.replace(/\n/g,'<br>');
+  $('#endSum').textContent='Tu lazo con Joshua fue '+(st.lazo>=LAZO_OK?'fuerte':'todavía frágil')+' y tu valentía fue '+(st.val>=VAL_OK?'alta':'más tranquila')+'. Eso, junto con los recuerdos que recuperaste, decidió este final.';
   $('#endMems').textContent='Estrellas recuperadas: '+st.mems.length+' de '+TOTAL+' · Finales descubiertos: '+getEndings().length+' de 4';
   $('#btnRetry').style.display=st.ck[7]?'block':'none';
   $('#endscr').classList.add('on');
@@ -524,6 +570,7 @@ for(let i=0;i<60;i++)amb.push({x:Math.random(),y:Math.random()*.7,r:Math.random(
 const parts=Array.from({length:46},()=>({x:Math.random(),y:Math.random(),v:.6+Math.random()*1.4,p:Math.random()*6}));
 for(let i=0;i<10;i++)fly.push({x:Math.random()*.6,y:.45+Math.random()*.4,p:Math.random()*6,s:.2+Math.random()*.4});
 function draw(t){
+  if(prefs.view==='chat'){requestAnimationFrame(draw);return}
   if(!W||!H)resize();
   cx.clearRect(0,0,W,H);t/=1000;
   amb.forEach(a=>{cx.globalAlpha=.25+.25*Math.sin(t*1.2+a.p);cx.fillStyle='#fff';cx.beginPath();cx.arc(a.x*W,a.y*H,a.r,0,7);cx.fill()});

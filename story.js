@@ -6,7 +6,7 @@
    Cada mensaje: [remitente, texto, condición opcional, nombre de voz opcional]
    ============================================================ */
 const TOTAL=7;
-const NAMES=['La primera sonrisa','La promesa en voz baja','Las veces que esperamos','Lo que perdonamos','Lo que nunca dijimos','Lo que dimos sin pedir nada','Nuestro hogar'];
+const NAMES=['La primera sonrisa','La promesa en voz baja','Las veces que esperamos','Lo que nos hace fuertes','Lo que nunca dijimos','Lo que dimos sin pedir nada','Nuestro hogar'];
 const CH_TITLES=['La noche que se apagaron las estrellas','El Bosque de las Dudas','El Río del Tiempo','La Ciudad de los Espejos','Las Montañas del Silencio','El Puente Roto','La Torre del Olvido'];
 const CH_FIRST={1:'c1_a',2:'c2_a',3:'c3_a',4:'c4_a',5:'c5_a',6:'c6_a',7:'c7_a'};
 const ENDINGS={true:'Hasta encontrarte',bitter:'Lo que el tiempo no borró',wait:'La luz en la ventana',secret:'Para siempre'};
@@ -33,9 +33,25 @@ const MEM=n=>s=>s.mems.includes(n);
 
 const story={
 
+
+/* ================= PRÓLOGO ================= */
+c0_a:{msgs:[
+ ['H','Antes de empezar'],
+ ['P','Joshua y Zuleyka',null,'together'],
+ ['N','Hace mucho, en el Reino de Aurora, vivían una princesa llamada Zuleyka y su caballero, Joshua.'],
+ ['N','Una noche, una niebla llamada El Olvido apagó las estrellas del reino y se llevó a Zuleyka a una torre lejana. Esa niebla borra los recuerdos de quien se queda mucho tiempo dentro.'],
+ ['N','Joshua salió a buscarla. Pero el camino es largo, y solo podrá lograrlo con tu ayuda.'],
+ ['S','🔮 El Cristal de Luz es tu celular mágico: por él hablas con Joshua y ves lo que él ve.'],
+ ['N','Tú eres Zuleyka. Responderás sus mensajes, y tus decisiones cambiarán el camino, los recuerdos que recuperes y el final.'],
+ ['S','✦ Cada recuerdo recuperado enciende una estrella. Son 7 capítulos y 4 finales posibles.'],
+ ['S','👆 Si quieres que los mensajes lleguen más rápido, toca el chat.']],
+ choices:[{t:'Estoy lista. Empezar ✦',to:'c1_a'}]},
+
 /* ================= CAPÍTULO 1 ================= */
 c1_a:{chapter:1,scene:'tower',msgs:[
  ['H','Capítulo 1 · La noche que se apagaron las estrellas'],
+ ['S','🎯 Objetivo: descubrir quién te habla por el cristal y resistir a la niebla.'],
+ ['P','Tu habitación en la Torre del Olvido',null,'tower'],
  ['N','Despiertas en lo más alto de una torre sin estrellas. No recuerdas cómo llegaste. Solo hay un anillo de hilo plateado en tu dedo.'],
  ['N','Bajo la almohada, algo tibio parpadea: un pequeño cristal. De pronto se enciende.'],
  ['S','🔮 Cristal de Luz · conexión establecida'],
@@ -52,6 +68,8 @@ c1_b3:{msgs:[['C','¿De verdad? Entonces aún queda algo. Aunque sea un eco.']],
 c1_c:{reveal:true,msgs:[
  ['S','El contacto «Desconocido» ahora se muestra como «Joshua»'],
  ['C','Me llamo Joshua. Soy tu caballero. Y voy a sacarte de esa torre.'],
+ ['C','Estás en la Torre del Olvido. Una niebla te quitó muchos recuerdos, pero yo voy en camino a buscarte.'],
+ ['C','No puedo hacerlo solo: desde ahí tú me guías con este cristal. Cada recuerdo que recuperes encenderá una estrella.'],
  ['C','Antes de nada, dime una cosa: ¿qué ves por la ventana?']],
  choices:[
  {t:'Nada. Una oscuridad total.',to:'c1_d1'},
@@ -62,6 +80,7 @@ c1_d2:{msgs:[['C','Esa niebla es El Olvido. Se alimenta de lo que dejamos de rec
 c1_d3:{msgs:[['L','¡Esa soy yo! Soy Lumi, la luciérnaga de Joshua. Estoy contigo aunque no me veas.'],['C','Si ves a Lumi, es que aún estás recordando cosas importantes.']],next:'c1_fog'},
 
 c1_fog:{fogging:true,msgs:[
+ ['P','La niebla entra en tu habitación',null,'tower_fog'],
  ['N','Bajo la puerta, una niebla gris empieza a deslizarse por el suelo de la torre.'],
  ['O','Duerme, princesa. Es más fácil olvidar que esperar.'],
  ['O','Nadie te espera. Nadie te ha esperado jamás.'],
@@ -105,6 +124,8 @@ c1_end:{gate:1,msgs:[
 /* ================= CAPÍTULO 2 · El Bosque de las Dudas ================= */
 c2_a:{chapter:2,scene:'forest',msgs:[
  ['H','Capítulo 2 · El Bosque de las Dudas'],
+ ['S','🎯 Objetivo: ayudar a Joshua a no rendirse y a encontrar el camino.'],
+ ['P','Joshua en el Bosque de las Dudas',null,'forest'],
  ['S','🔮 El cristal te muestra lo que Joshua ve'],
  ['N','Entre la niebla del cristal aparece Joshua, caminando por un bosque tan oscuro que ni Lumi alcanza a iluminarlo todo.'],
  ['C','Zuly, ¿me ves? Estoy en el bosque. Los árboles... hablan.'],
@@ -167,6 +188,8 @@ c2_end:{gate:2,msgs:[
 /* ================= CAPÍTULO 3 · El Río del Tiempo ================= */
 c3_a:{chapter:3,scene:'river',msgs:[
  ['H','Capítulo 3 · El Río del Tiempo'],
+ ['S','🎯 Objetivo: ayudar a Joshua a cruzar el río.'],
+ ['P','El Río del Tiempo',null,'river'],
  ['N','El cristal vibra. Esta vez te muestra una orilla enorme y un río que corre en direcciones imposibles.'],
  ['C','Llegué al Río del Tiempo. El agua corre hacia adelante y hacia atrás a la vez.'],
  ['C','Y mira: cada vez que miro la otra orilla, está un poco más lejos.'],
@@ -223,6 +246,8 @@ c3_end:{gate:3,msgs:[
 /* ================= CAPÍTULO 4 · La Ciudad de los Espejos ================= */
 c4_a:{chapter:4,scene:'mirrors',msgs:[
  ['H','Capítulo 4 · La Ciudad de los Espejos'],
+ ['S','🎯 Objetivo: ayudar a Joshua a atravesar la ciudad sin perderse en sus reflejos.'],
+ ['P','La Ciudad de los Espejos',null,'mirrors'],
  ['N','El cristal ahora muestra una ciudad entera hecha de espejos. Cada calle devuelve un reflejo distinto de Joshua.'],
  ['C','Zuly, esto es incómodo. Cada espejo me muestra algo que preferiría olvidar.'],
  ['T','Aquel que llegó tarde cuando ella más lo necesitaba.',null,'Los espejos'],
@@ -260,18 +285,20 @@ c4_d:{msgs:[
  ['N','El reflejo perfecto se resquebraja y se deshace como humo de vela.'],
  ['C','Prefiero ser real. Aunque duela.'],
  ['L','Eso, y que yo siga siendo la más brillante.'],
- ['C','Zuly... hay algo más. Tengo que preguntártelo aunque me dé miedo.'],
- ['C','¿Me perdonas? ¿Por todas las veces que fallé?']],
+ ['N','Los espejos se calman. Ahora solo devuelven una imagen: ustedes dos, juntos, hace mucho tiempo.'],
+ ['C','Mira eso, Zuly. Ningún espejo pudo romperlo.'],
+ ['C','Dime: de todo lo que hemos vivido, ¿qué es lo que nos hace fuertes?']],
  choices:[
- {t:'Ya te perdoné hace mucho tiempo.',fx:{lazo:2},mem:'Lo que perdonamos',flag:'perdonoYa',to:'c4_f'},
- {t:'Perdónate tú también. Eso es lo que más cuesta.',fx:{lazo:1,val:1},mem:'Lo que perdonamos',flag:'perdonoTu',to:'c4_f'},
- {t:'No sé si puedo todavía. Dame tiempo.',fx:{val:1},to:'c4_f0'}]},
+ {t:'Que nunca dejamos de elegirnos.',fx:{lazo:2},mem:'Lo que nos hace fuertes',flag:'fuerteElegir',to:'c4_f'},
+ {t:'Que hemos pasado cosas difíciles y seguimos juntos.',fx:{lazo:1,val:1},mem:'Lo que nos hace fuertes',flag:'fuerteDificil',to:'c4_f'},
+ {t:'Que nos reímos incluso en los días malos.',fx:{lazo:2},mem:'Lo que nos hace fuertes',flag:'fuerteRisa',to:'c4_f'},
+ {t:'Todavía no lo tengo claro.',fx:{val:1},to:'c4_f0'}]},
 c4_f:{msgs:[
- ['C','Eso es todo lo que necesitaba oír.'],
+ ['C','Eso es lo que ningún reflejo puede copiar.'],
  ['S','✧ Una estrella se enciende en el cielo'],
  ['N','Los espejos de la ciudad brillan al mismo tiempo, y por un instante todos devuelven la misma imagen: dos personas, de la mano.']],next:'c4_end'},
 c4_f0:{msgs:[
- ['C','Todo el tiempo que necesites. Yo no tengo prisa por irme a ningún lado.'],
+ ['C','No pasa nada. Lo irás descubriendo mientras avanzamos.'],
  ['N','Los espejos guardan silencio, respetuosos.']],next:'c4_end'},
 c4_end:{gate:4,msgs:[
  ['C','Sigamos. Más adelante, dicen, hay montañas donde el viento se lleva las palabras.'],
@@ -280,6 +307,8 @@ c4_end:{gate:4,msgs:[
 /* ================= CAPÍTULO 5 · Las Montañas del Silencio ================= */
 c5_a:{chapter:5,scene:'mountain',msgs:[
  ['H','Capítulo 5 · Las Montañas del Silencio'],
+ ['S','🎯 Objetivo: decirle a Joshua lo que nunca le dijiste.'],
+ ['P','Las Montañas del Silencio',null,'mountain'],
  ['N','Nieve, rocas, y un silencio tan grande que el cristal casi se apaga.'],
  ['C','Zuly, el viento se lleva las palabras. Aquí no se oye nada.'],
  ['T','Lo que no se dijo a tiempo, aquí se queda para siempre.',null,'El viento'],
@@ -333,6 +362,8 @@ c5_end:{gate:5,msgs:[
 /* ================= CAPÍTULO 6 · El Puente Roto ================= */
 c6_a:{chapter:6,scene:'bridge',msgs:[
  ['H','Capítulo 6 · El Puente Roto'],
+ ['S','🎯 Objetivo: decidir qué se entrega para reconstruir el puente.'],
+ ['P','El Puente Roto',null,'bridge'],
  ['N','Joshua llega al borde de un abismo que parece no tener fondo. Del otro lado, a lo lejos, la torre.'],
  ['N','Un puente de piedra y madera cruza la nada... o lo que queda de él. Le falta la mitad.'],
  ['C','Zuly, mira. Ahí está. Tu torre.'],
@@ -384,6 +415,8 @@ c6_end:{gate:6,msgs:[
 /* ================= CAPÍTULO 7 · La Torre del Olvido ================= */
 c7_a:{chapter:7,scene:'final',msgs:[
  ['H','Capítulo 7 · La Torre del Olvido'],
+ ['S','🎯 Objetivo: defender tus recuerdos y abrir la puerta de la torre.'],
+ ['P','Joshua, frente a la torre',null,'final_fog'],
  ['N','La torre se alza como un recuerdo que se resiste a morir. Y tú estás dentro, a pocos pasos de la puerta.'],
  ['C','Estoy en la puerta. Puedo sentir que estás justo al otro lado.'],
  ['N','La niebla se levanta de las paredes, de los escalones, del aire mismo. Esta vez no se desliza: ruge.'],
@@ -449,6 +482,7 @@ c7_f:{msgs:[],branch:s=>{
 /* ================= FINALES ================= */
 c7_true:{ending:'true',msgs:[
  ['H','Final · Hasta encontrarte'],
+ ['P','Se encontraron',null,'together'],
  ['N','La puerta se abre. La niebla, vencida, se desvanece como si nunca hubiera existido.'],
  ['N','Joshua está ahí, con la ropa rota, días de cansancio en la cara y los ojos llenos de lágrimas.'],
  ['C','Zuleyka.'],
@@ -468,6 +502,7 @@ c7_true:{ending:'true',msgs:[
 
 c7_secret:{ending:'secret',msgs:[
  ['H','Final secreto · Para siempre'],
+ ['P','Para siempre',null,'together'],
  ['N','La puerta se abre. La niebla, vencida, se desvanece como si nunca hubiera existido.'],
  ['N','Joshua está ahí, con la ropa rota, días de cansancio en la cara y los ojos llenos de lágrimas.'],
  ['C','Zuleyka.'],
@@ -488,6 +523,7 @@ c7_secret:{ending:'secret',msgs:[
 
 c7_wait:{ending:'wait',msgs:[
  ['H','Final · La luz en la ventana'],
+ ['P','Una luz en la ventana',null,'window'],
  ['N','La cerradura gira, pero la puerta solo se abre un poco. La niebla empuja desde fuera con toda su fuerza.'],
  ['C','¡Aguanta, Zuly! ¡No puedo... no puedo empujar más!'],
  ['L','Esto no se va a abrir hoy.'],
@@ -504,6 +540,7 @@ c7_wait:{ending:'wait',msgs:[
 
 c7_bitter:{ending:'bitter',msgs:[
  ['H','Final · Lo que el tiempo no borró'],
+ ['P','Empezar de nuevo',null,'together'],
  ['N','La puerta se abre. La niebla se aparta, cansada, y se retira como una marea.'],
  ['N','Joshua está ahí, agotado, con la mirada llena de esperanza y de miedo.'],
  ['C','Hola, Zuleyka.'],
