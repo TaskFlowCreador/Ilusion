@@ -95,7 +95,7 @@ c1_story:{msgs:[['C','Quiero que tengas algo mío en esa torre, algo que la nieb
 c1_tell:{msgs:[
  ['C','Fue un 30 de septiembre. Tú sonreíste, y yo ya no tuve forma de volver a ser el de antes.'],
  ['S','✧ Una estrella se enciende en el cielo']],next:'c1_end'},
-c1_end:{msgs:[
+c1_end:{gate:1,msgs:[
  ['C','Me voy al Bosque de las Dudas. Será largo, pero iré.'],
  ['C','Repite mi nombre cada vez que la niebla se acerque. Joshua. Joshua.'],
  ['L','Y yo te mando luz. ¡Hasta pronto, princesa!'],
@@ -159,7 +159,7 @@ c2_e:{msgs:[
 c2_e0:{msgs:[
  ['C','No tienes que pedir perdón. La promesa sigue ahí, aunque no tenga palabras.'],
  ['C','La guardaré yo por los dos.']],next:'c2_end'},
-c2_end:{msgs:[
+c2_end:{gate:2,msgs:[
  ['N','Joshua sale del bosque. Atrás, los árboles callan por primera vez.'],
  ['C','Sigo, Zuly. El camino lleva a un río. Descansa un poco.'],
  ['S','✦ Fin del capítulo 2']],next:'c3_a'},
@@ -213,7 +213,7 @@ c3_e:{msgs:[
 c3_e0:{msgs:[
  ['C','Lo entiendo. A veces el dolor pesa más que lo bonito.'],
  ['C','Pero yo sí lo guardo: esperar por ti nunca fue perder el tiempo.']],next:'c3_end'},
-c3_end:{msgs:[
+c3_end:{gate:3,msgs:[
  ['C','Seguimos. Dicen que más allá hay una ciudad hecha de espejos.'],
  ['L','Y yo odio los espejos. Me hacen parecer pequeña.'],
  ['C','Eres pequeña, Lumi.'],
@@ -273,7 +273,7 @@ c4_f:{msgs:[
 c4_f0:{msgs:[
  ['C','Todo el tiempo que necesites. Yo no tengo prisa por irme a ningún lado.'],
  ['N','Los espejos guardan silencio, respetuosos.']],next:'c4_end'},
-c4_end:{msgs:[
+c4_end:{gate:4,msgs:[
  ['C','Sigamos. Más adelante, dicen, hay montañas donde el viento se lleva las palabras.'],
  ['S','✦ Fin del capítulo 4']],next:'c5_a'},
 
@@ -324,7 +324,7 @@ c5_d:{msgs:[
  ['C','Tampoco hace falta decirlo todo. Yo sé muchas cosas de ti sin que las digas.',F('callo2')],
  ['C','Los dos callamos en la montaña, y aun así el eco nos devolvió algo. Hablaré yo por los dos.',s=>s.flags.callo1&&s.flags.callo2],
  ['C','Gracias por hablarme.',s=>!(s.flags.callo1&&s.flags.callo2)]],next:'c5_end'},
-c5_end:{msgs:[
+c5_end:{gate:5,msgs:[
  ['C','Falta poco. El último tramo es un puente, dicen... de antes del Olvido.'],
  ['L','Mi parte favorita: la parte donde alguien cae.'],
  ['C','Lumi, ni una palabra más.'],
@@ -375,7 +375,7 @@ c6_lose:{flag:'puenteTemblo',msgs:[
  ['L','¡Lo tengo! ¡Lo tengo! ...No, no lo tengo. ¡Pesa mucho!'],
  ['N','Con un último esfuerzo, Joshua se impulsa y cae sobre la piedra del otro lado, sin aliento.'],
  ['C','Vivo. Cansado. Vivo.']],next:'c6_end'},
-c6_end:{msgs:[
+c6_end:{gate:6,msgs:[
  ['N','Frente a Joshua, ya sin sendero ni puente, se alza la Torre del Olvido. Es enorme, de piedra gris, sin una sola ventana iluminada.'],
  ['C','Zuly. Estoy aquí.'],
  ['C','Estoy justo aquí.'],

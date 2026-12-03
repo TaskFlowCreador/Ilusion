@@ -38,7 +38,7 @@ button{font-family:inherit}
 .wv{animation:wave 4s linear infinite}.w2{animation-duration:6s;animation-direction:reverse}
 @keyframes wave{to{transform:translateX(-50px)}}
 #ground{position:absolute;left:0;right:0;bottom:0;height:11%;background:#070a1c;opacity:.85}
-#tower{position:absolute;right:7%;bottom:0;width:25%;height:88%;background:linear-gradient(#1a1030,#0a0716);border-radius:10px 10px 0 0;transition:all 1s}
+#tower{position:absolute;right:7%;bottom:0;width:25%;height:88%;background:linear-gradient(#1a1030,#0a0716);border-radius:10px 10px 0 0;transition:all 1s;transform:scale(var(--ts,1));transform-origin:50% 100%}
 #tower::before{content:'';position:absolute;left:-10%;right:-10%;top:-34px;height:36px;background:#0a0716;clip-path:polygon(50% 0,100% 100%,0 100%)}
 [data-scene=final] #tower{width:34%;height:96%;right:4%}
 [data-scene=final] #fJ{left:28%}
@@ -56,6 +56,23 @@ button{font-family:inherit}
 #fO{right:34%;bottom:7%;height:40%;opacity:0;transition:opacity 1s}
 #fO svg{opacity:.9}
 .fogging #fO{opacity:1}
+#cristal{position:absolute;right:10px;top:10px;width:62px;height:62px;display:none;z-index:4;border-radius:50%;padding:3px;background:radial-gradient(circle,#fff8d0,#ffc85a 60%,#8f5cf0);box-shadow:0 0 18px #ffd86a;animation:beat 2.2s infinite}
+#cristal .av{border:0}
+#cristal small{position:absolute;left:50%;bottom:-15px;transform:translateX(-50%);font-size:10px;color:#ffe3a6;white-space:nowrap}
+#stage:not([data-scene=tower]):not([data-scene=final]) #cristal{display:block}
+#stage:not([data-scene=tower]):not([data-scene=final]) #win{display:none}
+#stage:not([data-scene=tower]):not([data-scene=final]) #tower{bottom:9%}
+#stage:not([data-scene=tower]):not([data-scene=final]) #fJ{left:24%;height:82%;bottom:4%}
+#stage:not([data-scene=tower]):not([data-scene=final]) #fL{left:58%;top:24%}
+#stage:not([data-scene=tower]):not([data-scene=final]) #fO{right:22%}
+#stage[data-scene=forest]{--ts:.26}#stage[data-scene=river]{--ts:.3}#stage[data-scene=mirrors]{--ts:0}#stage[data-scene=mountain]{--ts:.36}#stage[data-scene=bridge]{--ts:.5}
+.chatonly #stage{display:none}
+.nd{align-self:center;display:inline-flex;gap:5px;padding:6px 0}
+.nd i{width:6px;height:6px;border-radius:50%;background:#b9b3ee;animation:bl 1s infinite}
+.nd i:nth-child(2){animation-delay:.15s}.nd i:nth-child(3){animation-delay:.3s}
+.recap{display:flex;flex-direction:column;gap:3px;text-align:center;background:rgba(255,224,138,.08);border:1px solid rgba(255,224,138,.35);border-radius:16px;padding:12px;animation:pop .4s}
+.recap b{font-family:'Cormorant Garamond',serif;font-size:22px;color:#ffe08a}
+.recap span{font-size:14px;color:#d8d2ff}
 @keyframes float{50%{transform:translateY(-8px)}}
 .talk svg{animation:talk .45s ease 3}
 @keyframes talk{50%{transform:translateY(-5px) scale(1.04)}}
@@ -145,6 +162,7 @@ button{font-family:inherit}
     <div class="fig" id="fL"></div>
     <div class="fig" id="fO"></div>
     <div class="mist"></div>
+    <div id="cristal"><div class="av" id="crAv"></div><small>cristal de luz</small></div>
   </div>
   <div id="chat"></div>
   <div id="choices"></div>
@@ -155,12 +173,15 @@ button{font-family:inherit}
     <div class="duo" id="duo"></div>
     <h1>Hasta<br>encontrarte</h1>
     <p style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px;color:#ffc9e0">Para ti, Zuly. Con todo mi amor.</p>
-    <p style="font-size:14px">Tú eres la princesa. Responde los mensajes: lo que elijas cambia el camino y el final. Toca el chat para que los mensajes lleguen más rápido.</p>
+    <p style="font-size:14px">Tú eres la princesa. Responde los mensajes: lo que elijas cambia el camino y el final. Los mensajes llegan despacio para que alcances a leerlos; si quieres acelerar, toca el chat o cambia la velocidad en el menú.</p>
     <button class="btn" id="btnStart">Comenzar</button>
     <button class="btn alt" id="btnCont" style="display:none">Continuar</button>
   </div>
   <div class="overlay" id="menu">
     <h2>Tu historia</h2>
+    <h3>Ajustes</h3>
+    <button class="btn alt sm" id="optSpeed"></button>
+    <button class="btn alt sm" id="optView"></button>
     <h3>Recuerdos</h3>
     <div class="slots" id="slots"></div>
     <h3>Finales descubiertos</h3>
@@ -211,14 +232,14 @@ function avFor(n){
 }
 
 /* ---------- Decorados ---------- */
-const pines=(c,h,gap,off)=>{let s='';for(let x=off;x<440;x+=gap)s+=`<polygon points="${x},${200-h} ${x-20},200 ${x+20},200" fill="${c}"/>`;return s};
+const pines=(c,h,gap,off,base=200)=>{let s='';for(let x=off;x<440;x+=gap)s+=`<polygon points="${x},${base-h} ${x-gap*.5},${base} ${x+gap*.5},${base}" fill="${c}"/>`;return s};
 const wavePath=y=>{let d=`M-50 ${y}`;for(let x=-50;x<460;x+=50)d+=` q12.5 -10 25 0 t25 0`;return d+' V200 H-50Z'};
 const DECO={
- forest:`<svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice">${pines('#0a1d1f',150,46,10)}${pines('#06141a',105,38,28)}</svg>`,
- river:`<svg viewBox="0 0 400 200" preserveAspectRatio="none"><rect y="125" width="400" height="75" fill="#0f3a6e"/><path class="wv" d="${wavePath(132)}" fill="#1c5a9a" opacity=".6"/><path class="wv w2" d="${wavePath(152)}" fill="#2d78b8" opacity=".5"/></svg>`,
- mirrors:`<svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice">${[40,110,180,250,320].map((x,i)=>`<rect x="${x}" y="${34+(i%2)*14}" width="46" height="140" rx="23" fill="rgba(190,180,255,.16)" stroke="#a79bff" stroke-width="1.5"/><path d="M${x+12} ${66+(i%2)*14}L${x+34} 122" stroke="#fff" stroke-opacity=".35" stroke-width="3"/>`).join('')}</svg>`,
- mountain:`<svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice"><polygon points="-20,200 90,60 200,200" fill="#33466e"/><polygon points="60,200 190,36 330,200" fill="#2a3a5e"/><polygon points="220,200 330,80 440,200" fill="#33466e"/><polygon points="190,36 166,80 190,70 212,84" fill="#e8f0ff"/><polygon points="90,60 72,92 92,84 108,96" fill="#e8f0ff"/></svg>`,
- bridge:`<svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice"><rect y="150" width="400" height="50" fill="#12060c"/><polygon points="0,132 120,132 120,200 0,200" fill="#2a1118"/><polygon points="290,132 400,132 400,200 290,200" fill="#2a1118"/><g fill="#6a4a3a"><rect x="120" y="130" width="34" height="6"/><rect x="154" y="134" width="26" height="6" transform="rotate(10 154 134)"/><rect x="236" y="130" width="54" height="6"/></g></svg>`
+ forest:`<svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice"><polygon points="150,0 195,0 270,200 110,200" fill="#cfe8c8" opacity=".06"/>${pines('#0c2326',150,46,6)}${pines('#08181d',112,38,26)}<rect x="-4" y="20" width="26" height="180" fill="#050d10"/><rect x="376" y="10" width="32" height="190" fill="#050d10"/><circle cx="10" cy="24" r="42" fill="#050d10"/><circle cx="392" cy="20" r="46" fill="#050d10"/></svg>`,
+ river:`<svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice"><circle cx="300" cy="38" r="15" fill="#e8f0ff" opacity=".85"/>${pines('#0a2038',44,26,4,126)}<rect y="126" width="400" height="74" fill="#0f3a6e"/><ellipse cx="300" cy="150" rx="10" ry="20" fill="#e8f0ff" opacity=".12"/><path class="wv" d="${wavePath(134)}" fill="#1c5a9a" opacity=".6"/><path class="wv w2" d="${wavePath(156)}" fill="#2d78b8" opacity=".5"/>${[70,130,190,250].map((x,i)=>`<ellipse cx="${x}" cy="${168-(i%2)*6}" rx="15" ry="4.5" fill="#7d93c4"/>`).join('')}</svg>`,
+ mirrors:`<svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice">${[10,66,122,178,234,290,346].map((x,i)=>`<rect x="${x}" y="${28+(i%2)*14}" width="42" height="140" rx="21" fill="rgba(190,180,255,.17)" stroke="#a79bff" stroke-width="1.5"/><path d="M${x+10} ${60+(i%2)*14}L${x+30} 120" stroke="#fff" stroke-opacity=".35" stroke-width="3"/>`).join('')}<rect y="168" width="400" height="32" fill="#1a0c33"/><rect y="168" width="400" height="2" fill="#a79bff" opacity=".5"/></svg>`,
+ mountain:`<svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice"><circle cx="70" cy="34" r="14" fill="#f3f6ff" opacity=".85"/><polygon points="-20,200 90,64 200,200" fill="#3a4d78"/><polygon points="50,200 190,34 340,200" fill="#2a3a5e"/><polygon points="230,200 330,78 450,200" fill="#3a4d78"/><polygon points="190,34 164,82 190,72 214,86" fill="#e8f0ff"/><polygon points="90,64 70,98 92,88 110,100" fill="#e8f0ff"/><polygon points="330,78 312,106 332,98 350,108" fill="#e8f0ff"/><rect y="170" width="400" height="30" fill="#c9d6ee" opacity=".75"/></svg>`,
+ bridge:`<svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice"><ellipse cx="200" cy="138" rx="170" ry="30" fill="#ff7a4a" opacity=".14"/><rect y="150" width="400" height="50" fill="#12060c"/><polygon points="0,130 124,130 124,200 0,200" fill="#2a1118"/><polygon points="292,130 400,130 400,200 292,200" fill="#2a1118"/><g fill="#6a4a3a"><rect x="124" y="128" width="34" height="6"/><rect x="158" y="133" width="26" height="6" transform="rotate(12 158 133)"/><rect x="238" y="128" width="54" height="6"/><rect x="222" y="134" width="16" height="5" transform="rotate(-14 222 134)"/></g><g stroke="#3a2420" stroke-width="2"><path d="M124 130L150 122M292 130L262 122"/></g></svg>`
 };
 
 /* ---------- Estado ---------- */
@@ -229,6 +250,11 @@ function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&story[s.
 let memEndings=[];
 function getEndings(){try{const a=JSON.parse(localStorage.getItem(EKEY));if(Array.isArray(a))return a}catch(e){}return memEndings}
 function recordEnding(k){const a=getEndings().slice();if(!a.includes(k))a.push(k);memEndings=a;try{localStorage.setItem(EKEY,JSON.stringify(a))}catch(e){}}
+const SPEEDS={slow:1,normal:.6,fast:.3},SNAMES={slow:'Lenta',normal:'Normal',fast:'Rápida'};
+let prefs={speed:'slow',view:'scene'};
+try{Object.assign(prefs,JSON.parse(localStorage.getItem('he_prefs')||'{}'))}catch(e){}
+const mult=()=>SPEEDS[prefs.speed]||1;
+function savePrefs(){try{localStorage.setItem('he_prefs',JSON.stringify(prefs))}catch(e){}}
 const snap=()=>({lazo:st.lazo,val:st.val,mems:[...st.mems],flags:{...st.flags}});
 
 const $=s=>document.querySelector(s);
@@ -304,17 +330,27 @@ function glow(f){
   if(!el)return;el.classList.remove('talk');void el.offsetWidth;el.classList.add('talk');
 }
 const FREQ={C:720,L:1000,O:190,T:260,K:600};
+function narDots(on){
+  const o=$('#ndots');if(o)o.remove();
+  if(!on)return;
+  const d=document.createElement('div');d.className='nd';d.id='ndots';d.innerHTML='<i></i><i></i><i></i>';
+  $('#chat').appendChild(d);scroll();
+}
 async function deliver(m,my){
-  const [f,t,,v]=m;
-  if(f==='N'||f==='S'||f==='H'){
-    await sleep(f==='N'?600+Math.min(t.length*14,1400):f==='H'?900:500);
-    if(my!==run)return;addItem({f,t});return;
+  const [f,t,,v]=m,k=mult();
+  if(f==='H'){await sleep(900*k+300);if(my!==run)return;addItem({f,t});await sleep(1100*k);return}
+  if(f==='S'){await sleep(500*k);if(my!==run)return;addItem({f,t});await sleep((500+Math.min(t.length*20,900))*k);return}
+  if(f==='N'){
+    narDots(true);await sleep(700*k+200);narDots(false);
+    if(my!==run)return;
+    addItem({f,t});await sleep((700+Math.min(t.length*52,4200))*k);return;
   }
   setTyping(f,true,v);
-  await sleep(500+Math.min(t.length*20,1700));
+  await sleep((900+Math.min(t.length*38,2800))*k);
   if(my!==run){setTyping(f,false);return}
   setTyping(f,false);
   addItem({f,t,n:senderName(f,v)});pop(FREQ[f]||600);glow(f);
+  await sleep((500+Math.min(t.length*42,3400))*k);
 }
 
 /* ---------- Flujo ---------- */
@@ -336,6 +372,9 @@ async function enter(id){
   const list=expand(node.msgs);
   for(const m of list){if(my!==run)return;await deliver(m,my)}
   if(my!==run)return;
+  await sleep(500*mult());
+  if(my!==run)return;
+  if(node.gate){showGate();return}
   if(node.mini){startMini(node.mini);return}
   if(node.choices){showChoices();return}
   if(node.end){await sleep(1200);if(my===run)showEnd();return}
@@ -343,8 +382,14 @@ async function enter(id){
   if(my!==run)return;
   enter(node.next||node.branch(st));
 }
+function showGate(){
+  const n=node.gate,c=$('#choices');skip=false;
+  c.innerHTML='<div class="recap"><b>Fin del capítulo '+n+'</b><span>'+CH_TITLES[n-1]+'</span><span>✦ Recuerdos recuperados: '+st.mems.length+'/'+TOTAL+'</span></div>';
+  const b=document.createElement('button');b.className='ch';b.textContent='Continuar al capítulo '+(n+1)+' ▸';
+  b.onclick=()=>{c.innerHTML='';enter(node.next)};c.appendChild(b);setTimeout(scroll,60);
+}
 function showChoices(){
-  const c=$('#choices');c.innerHTML='';
+  const c=$('#choices');c.innerHTML='';skip=false;
   node.choices.forEach((ch,i)=>{
     if(ch.if&&!ch.if(st))return;
     const b=document.createElement('button');b.className='ch';b.style.animationDelay=(i*.12)+'s';b.textContent=ch.t;
@@ -447,6 +492,14 @@ $('#btnStart').onclick=()=>{unlockAudio();run++;startGame(fresh(),false)};
 $('#btnCont').onclick=()=>{unlockAudio();run++;startGame(load()||fresh(),true)};
 $('#snd').onclick=()=>{muted=!muted;$('#snd').textContent=muted?'🔇':'🔊'};
 $('#menuBtn').onclick=()=>{renderMenu();$('#menu').classList.add('on')};
+function applyPrefs(){
+  $('#app').classList.toggle('chatonly',prefs.view==='chat');
+  $('#optSpeed').textContent='Velocidad de lectura: '+SNAMES[prefs.speed];
+  $('#optView').textContent='Vista: '+(prefs.view==='chat'?'solo chat':'escena y chat');
+  resize();
+}
+$('#optSpeed').onclick=()=>{const o=['slow','normal','fast'];prefs.speed=o[(o.indexOf(prefs.speed)+1)%3];savePrefs();applyPrefs()};
+$('#optView').onclick=()=>{prefs.view=prefs.view==='chat'?'scene':'chat';savePrefs();applyPrefs()};
 $('#btnClose').onclick=()=>$('#menu').classList.remove('on');
 let armed=false;
 $('#btnReset').onclick=()=>{
@@ -458,6 +511,7 @@ $('#btnRetry').onclick=()=>restoreChapter(7);
 $('#btnLook').onclick=()=>{renderMenu();$('#endscr').classList.remove('on');$('#menu').classList.add('on')};
 if(load())$('#btnCont').style.display='block';
 $('#duo').innerHTML=SVG.knight+SVG.princess;
+$('#crAv').innerHTML=avFor('Zuleyka');
 $('#fJ').innerHTML=SVG.knight;$('#fL').innerHTML=SVG.lumi;$('#fO').innerHTML=SVG.fog;$('#fZ').innerHTML=SVG.princess;
 setHeader();setScene();
 
@@ -467,6 +521,7 @@ const amb=[],fly=[],lit=new Array(TOTAL).fill(0);
 function resize(){const r=$('#stage').getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0)}
 addEventListener('resize',resize);resize();
 for(let i=0;i<60;i++)amb.push({x:Math.random(),y:Math.random()*.7,r:Math.random()*1.2+.3,p:Math.random()*6});
+const parts=Array.from({length:46},()=>({x:Math.random(),y:Math.random(),v:.6+Math.random()*1.4,p:Math.random()*6}));
 for(let i=0;i<10;i++)fly.push({x:Math.random()*.6,y:.45+Math.random()*.4,p:Math.random()*6,s:.2+Math.random()*.4});
 function draw(t){
   if(!W||!H)resize();
@@ -478,7 +533,17 @@ function draw(t){
     if(lit[i]>.02){const g=cx.createRadialGradient(x,y,0,x,y,22*lit[i]);g.addColorStop(0,'rgba(255,230,150,'+(.9*lit[i])+')');g.addColorStop(1,'rgba(255,230,150,0)');cx.globalAlpha=1;cx.fillStyle=g;cx.beginPath();cx.arc(x,y,22*lit[i],0,7);cx.fill();cx.fillStyle='#fff6d0';cx.beginPath();cx.arc(x,y,3*lit[i]+1,0,7);cx.fill()}
     else{cx.globalAlpha=.4;cx.strokeStyle='#8f88c8';cx.beginPath();cx.arc(x,y,2.4,0,7);cx.stroke()}
   }
-  fly.forEach(f=>{
+  const sc=st.scene;
+  if(sc==='mountain'||sc==='bridge'||sc==='mirrors'){
+    parts.forEach(q=>{
+      if(sc==='mountain'){q.y+=q.v*.0015;q.x+=Math.sin(t+q.p)*.0007;cx.fillStyle='#fff';cx.globalAlpha=.75}
+      else if(sc==='bridge'){q.y-=q.v*.0012;cx.fillStyle='#ff9a5a';cx.globalAlpha=.7*Math.abs(Math.sin(t*2+q.p))}
+      else{cx.fillStyle='#e6dcff';cx.globalAlpha=.9*Math.abs(Math.sin(t*1.5+q.p))}
+      if(q.y>1)q.y=0;if(q.y<0)q.y=1;
+      cx.beginPath();cx.arc(q.x*W,q.y*H,1.7,0,7);cx.fill();
+    });
+  }
+  (sc==='mountain'||sc==='bridge'||sc==='mirrors'?[]:fly).forEach(f=>{
     const x=(f.x+Math.sin(t*f.s+f.p)*.05)*W,y=(f.y+Math.cos(t*f.s*1.3+f.p)*.04)*H,a=.5+.5*Math.sin(t*2+f.p);
     const g=cx.createRadialGradient(x,y,0,x,y,8);g.addColorStop(0,'rgba(255,224,120,'+a+')');g.addColorStop(1,'rgba(255,224,120,0)');
     cx.globalAlpha=1;cx.fillStyle=g;cx.beginPath();cx.arc(x,y,8,0,7);cx.fill();
@@ -486,6 +551,7 @@ function draw(t){
   cx.globalAlpha=1;requestAnimationFrame(draw);
 }
 requestAnimationFrame(draw);
+applyPrefs();
 </script>
 </body>
 </html>
