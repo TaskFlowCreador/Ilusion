@@ -120,6 +120,8 @@ button{font-family:inherit}
 .bl{background:#4a3c10;border-bottom-left-radius:5px}.bl .n{color:#ffe08a}
 .bo{background:#3a3a46;border-bottom-left-radius:5px;color:#d6d6e6;font-style:italic}.bo .n{color:#b9b9cc}
 .bk{background:#3a2c1c;border:1px solid #d8b97a;border-bottom-left-radius:5px;color:#fbe9c4;font-family:'Cormorant Garamond',serif;font-size:20px;font-style:italic;max-width:84%}.bk .n{color:#e6c88a;font-family:'Nunito',sans-serif;font-style:normal}
+.bz{background:linear-gradient(135deg,#5a3a7f,#3a2a6a)!important;font-style:italic}
+.scard[data-scene=room]{background-color:#1a1236}
 .bm{background:linear-gradient(135deg,#d85a95,#8f5cf0);border-bottom-right-radius:5px}
 .nar{align-self:center;max-width:92%;text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:19px;line-height:1.35;color:#e4dfff;padding:4px 10px}
 .sys{align-self:center;font-size:12.5px;color:#ffe08a;background:rgba(255,224,138,.1);border:1px solid rgba(255,224,138,.3);border-radius:999px;padding:4px 12px;text-align:center}
@@ -212,6 +214,8 @@ button{font-family:inherit}
     <button class="btn alt sm" id="optView"></button>
     <h3>Recuerdos</h3>
     <div class="slots" id="slots"></div>
+    <h3>Objetos</h3>
+    <div class="slots" id="islots"></div>
     <h3>Finales descubiertos</h3>
     <div class="slots" id="eslots"></div>
     <h3>Volver a un capítulo</h3>
@@ -246,10 +250,12 @@ mirror:'<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect widt
 wind:'<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" fill="#27385c"/><path d="M22 62Q18 44 36 44Q42 26 60 36Q80 32 78 52Q90 56 82 68H26Q16 68 22 62Z" fill="#dfe8ff"/></svg>',
 bridge:'<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" fill="#4a1c2a"/><path d="M0 60Q50 28 100 60V72H0Z" fill="#c98a5a"/><rect x="14" y="72" width="8" height="24" fill="#6a4a3a"/><rect x="78" y="72" width="8" height="24" fill="#6a4a3a"/></svg>'
 };
+SVG.chispita=SVG.lumi.replace(/#ffe36a/g,'#ffb3e0');
 const crop=s=>s.replace('viewBox="0 0 100 120"','viewBox="20 16 60 60"');
 function avFor(n){
   if(n==='Joshua'||n==='Carta de Joshua')return crop(SVG.knight);
   if(n==='Joshua perfecto')return crop(SVG.knight).replace('</svg>','<rect x="20" y="16" width="60" height="60" fill="#ffd86a" opacity=".3"/></svg>');
+  if(n==='Chispita')return SVG.chispita.replace('viewBox="0 0 40 40"','viewBox="4 6 32 32"');
   if(n==='Lumi')return SVG.lumi.replace('viewBox="0 0 40 40"','viewBox="4 6 32 32"');
   if(n==='El Olvido')return SVG.fog;
   if(n==='Zuleyka')return crop(SVG.princess);
@@ -325,17 +331,23 @@ function applyFx(o){
     if(o.fx.val){st.val+=o.fx.val;if(o.fx.val>0)toast('⚔ Tu valentía crece')}
   }
   if(o.flag){st.flags[o.flag]=true;setHeader()}
+  if(o.item&&!st.flags['item_'+o.item]){st.flags['item_'+o.item]=true;toast('🎒 Objeto: '+ITEMS[o.item])}
+  if(o.loseMem){
+    const n=o.loseMem==='last'?st.mems[st.mems.length-1]:o.loseMem;
+    if(n&&st.mems.includes(n)){st.mems=st.mems.filter(x=>x!==n);toast('☁ El Olvido se llevó un recuerdo');hud()}
+  }
   if(o.mem&&!st.mems.includes(o.mem)){st.mems.push(o.mem);toast('✧ Recuerdo recuperado: '+o.mem);hud()}
 }
 function scroll(){const c=$('#chat');c.scrollTop=c.scrollHeight}
 function sceneCard(sc,cap){
   const fog=sc.endsWith('_fog'),base=sc.replace('_fog','');
   const d=document.createElement('div');d.className='scard';d.dataset.scene=base;
-  const far=!['tower','final','together','window'].includes(base);
+  const far=!['tower','final','together','window','room'].includes(base);
   let h='<div class="sbg">'+(DECO[base]||'')+'</div>';
   if(['tower','final','window'].includes(base))h+='<div class="stw"><div class="swin">'+(base==='window'?'<div class="swl">'+SVG.lumi+'</div>':SVG.princess)+'</div></div>';
   if(far)h+='<div class="stfar"></div><div class="scr"><div class="av">'+avFor('Zuleyka')+'</div></div>';
-  if(base==='together')h+='<div class="shearts">✦ ✧ ✦</div><div class="sj2">'+SVG.knight+'</div><div class="sz2">'+SVG.princess+'</div>';
+  if(base==='room')h+='<div class="stw"><div class="swin">'+SVG.princess+'</div></div><div class="sl" style="left:60%">'+SVG.chispita+'</div>';
+  else if(base==='together')h+='<div class="shearts">✦ ✧ ✦</div><div class="sj2">'+SVG.knight+'</div><div class="sz2">'+SVG.princess+'</div>';
   else if(base==='window')h+='<div class="sj">'+SVG.knight+'</div>';
   else h+='<div class="sj'+(base==='tower'&&!st.flags.nameKnown?' sil':'')+'">'+SVG.knight+'</div><div class="sl">'+SVG.lumi+'</div>';
   if(fog)h+='<div class="smist"></div><div class="sf">'+SVG.fog+'</div>';
@@ -349,10 +361,10 @@ function renderRow(it){
   else if(it.f==='S'){d.className='sys';d.textContent=it.t}
   else if(it.f==='H'){d.className='hd';d.textContent=it.t}
   else if(it.f==='P'){c.appendChild(sceneCard(it.v,it.t));scroll();return}
-  else if(it.f==='ME'){d.className='row me';const b=document.createElement('div');b.className='b bm';b.textContent=it.t;const a=document.createElement('div');a.className='av';a.innerHTML=avFor('Zuleyka');d.append(b,a)}
+  else if(it.f==='ME'||it.f==='Z'){d.className='row me';const b=document.createElement('div');b.className='b bm'+(it.f==='Z'?' bz':'');b.textContent=it.t;const a=document.createElement('div');a.className='av';a.innerHTML=avFor('Zuleyka');d.append(b,a)}
   else{
     d.className='row';const a=document.createElement('div');a.className='av';a.innerHTML=avFor(it.n);
-    const b=document.createElement('div');b.className='b '+BCLS[it.f];
+    const b=document.createElement('div');b.className='b '+(it.n==='Chispita'?'bl':BCLS[it.f]);
     const n=document.createElement('span');n.className='n';n.textContent=it.n;
     b.append(n,document.createTextNode(it.t));d.append(a,b);
   }
@@ -366,7 +378,7 @@ function setTyping(f,on,v){
   if(!on)return;
   const d=document.createElement('div');d.className='row';d.id='typing';
   const a=document.createElement('div');a.className='av';a.innerHTML=avFor(senderName(f,v));
-  const b=document.createElement('div');b.className='b '+BCLS[f];b.innerHTML='<span class="dots"><i></i><i></i><i></i></span>';
+  const b=document.createElement('div');b.className='b '+(v==='Chispita'?'bl':BCLS[f]);b.innerHTML='<span class="dots"><i></i><i></i><i></i></span>';
   d.append(a,b);$('#chat').appendChild(d);scroll();
 }
 function glow(f){
@@ -385,6 +397,7 @@ async function deliver(m,my){
   if(f==='P'){await sleep(600*k);if(my!==run)return;addItem({f,t,v});await sleep(1500*k);return}
   if(f==='H'){await sleep(900*k+300);if(my!==run)return;addItem({f,t});await sleep(1100*k);return}
   if(f==='S'){await sleep(500*k);if(my!==run)return;addItem({f,t});await sleep((500+Math.min(t.length*20,900))*k);return}
+  if(f==='Z'){narDots(true);await sleep(600*k+200);narDots(false);if(my!==run)return;addItem({f,t});await sleep((600+Math.min(t.length*48,3600))*k);return}
   if(f==='N'){
     narDots(true);await sleep(700*k+200);narDots(false);
     if(my!==run)return;
@@ -411,7 +424,7 @@ async function enter(id){
   if(node.scene)st.scene=node.scene;
   setScene();
   $('#stage').classList.toggle('fogging',!!node.fogging);
-  if(node.chapter){st.ck[node.chapter]=snap();$('#chat').innerHTML='';st.log=[]}
+  if(node.chapter||node.clear){if(node.chapter)st.ck[node.chapter]=snap();$('#chat').innerHTML='';st.log=[]}
   if(st.applied!==id){applyFx(node);st.applied=id;if(node.reveal){st.flags.nameKnown=true;setHeader()}if(node.ending)recordEnding(node.ending)}
   st.logLen=st.log.length;save();
   const list=expand(node.msgs);
@@ -430,7 +443,7 @@ async function enter(id){
 function showGate(){
   const n=node.gate,c=$('#choices');skip=false;
   c.innerHTML='<div class="recap"><b>Fin del capítulo '+n+'</b><span>'+CH_TITLES[n-1]+'</span><span>✦ Recuerdos recuperados: '+st.mems.length+'/'+TOTAL+'</span></div>';
-  const b=document.createElement('button');b.className='ch';b.textContent='Continuar al capítulo '+(n+1)+' ▸';
+  const b=document.createElement('button');b.className='ch';b.textContent='Continuar ▸';
   b.onclick=()=>{c.innerHTML='';enter(node.next)};c.appendChild(b);setTimeout(scroll,60);
 }
 function showChoices(){
@@ -503,6 +516,7 @@ function showEnd(){
 }
 function renderMenu(){
   $('#slots').innerHTML=NAMES.map(n=>st.mems.includes(n)?'<div class="slot on">✧ '+n+'</div>':'<div class="slot">✦ ???</div>').join('');
+  $('#islots').innerHTML=Object.keys(ITEMS).map(k=>st.flags['item_'+k]?'<div class="slot on">🎒 '+ITEMS[k]+'</div>':'<div class="slot">🎒 ???</div>').join('');
   const got=getEndings();
   $('#eslots').innerHTML=['true','bitter','wait','secret'].map(k=>got.includes(k)?'<div class="slot on">★ '+ENDINGS[k]+'</div>':'<div class="slot">★ ???</div>').join('');
   const ch=$('#chslots');ch.innerHTML='';
